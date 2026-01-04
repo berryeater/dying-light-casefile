@@ -1,0 +1,258 @@
+/* =========================================================
+   THE DYING LIGHT / CASEFILE SITE
+   era vibe: 2004-2005 (tables, bevels, Verdana, counters)
+   no JS, secrets via :hover, anchors, comments, hidden links
+   ========================================================= */
+
+:root{
+  --bg0:#05060a;
+  --bg1:#070b14;
+  --bg2:#0b1230;
+  --ink:#d7e3ff;
+  --muted:#9bb2e6;
+  --accent:#7cffb6;
+  --warn:#ff6a6a;
+  --panel:#0d1634;
+  --panel2:#0b122b;
+  --line:#1b2c66;
+  --bevel1:#2b3f84;
+  --bevel2:#0a1028;
+}
+
+*{ box-sizing:border-box; }
+
+html, body{
+  height:100%;
+  margin:0;
+  padding:0;
+  background: var(--bg0);
+  color: var(--ink);
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 12px;
+}
+
+/* faux tiled "gif" + scanlines */
+body{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 4px),
+    repeating-linear-gradient(90deg, rgba(130,170,255,0.05) 0px, rgba(130,170,255,0.05) 1px, rgba(0,0,0,0) 6px, rgba(0,0,0,0) 12px),
+    radial-gradient(1200px 600px at 30% 10%, rgba(80,120,255,0.25), rgba(0,0,0,0)),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+}
+
+/* old-school link colors */
+a{ color:#9bd7ff; text-decoration: underline; }
+a:visited{ color:#c8a5ff; }
+a:hover{ color: var(--accent); }
+
+/* page frame */
+.wrap{
+  width: 920px;
+  margin: 16px auto;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.1));
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.45), 0 0 28px rgba(0,0,0,0.55);
+}
+
+/* top banner */
+.banner{
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(124,255,182,0.18), rgba(0,0,0,0)),
+    linear-gradient(90deg, rgba(80,120,255,0.20), rgba(0,0,0,0));
+}
+
+.banner h1{
+  margin:0;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sub{
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.marquee{
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 8px;
+  padding-top: 6px;
+}
+
+/* layout table (true 2004 energy) */
+.layout{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td.sidebar{
+  width: 220px;
+  vertical-align: top;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+}
+
+td.main{
+  vertical-align: top;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
+}
+
+.box{
+  margin: 10px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+}
+
+.boxtitle{
+  padding: 6px 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, rgba(110,160,255,0.35), rgba(0,0,0,0.15));
+  border-bottom: 1px solid var(--line);
+}
+
+.boxcontent{
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+
+/* beveled nav buttons */
+.nav a{
+  display:block;
+  margin: 6px 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--bevel1);
+  border-right-color: var(--bevel2);
+  border-bottom-color: var(--bevel2);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.25));
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav a:hover{
+  color: var(--accent);
+  border-color: rgba(124,255,182,0.9);
+}
+
+.small{
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hr{
+  height:1px;
+  background: rgba(255,255,255,0.10);
+  margin: 10px 0;
+}
+
+.tag{
+  display:inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.25);
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+/* “redacted” blocks */
+.redact{
+  display:inline-block;
+  padding: 2px 6px;
+  background: #000;
+  color: #000;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.redact:hover{
+  color: var(--ink);
+  background: rgba(0,0,0,0.7);
+}
+
+/* warning + blinking */
+.warn{
+  color: var(--warn);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.blink{
+  animation: blink 0.85s steps(2, start) infinite;
+}
+@keyframes blink{
+  to{ visibility:hidden; }
+}
+
+/* terminal style */
+pre.terminal{
+  background: #02040a;
+  border: 1px solid rgba(120,160,255,0.35);
+  padding: 10px;
+  overflow:auto;
+  color: #b9d0ff;
+  box-shadow: inset 0 0 16px rgba(0,0,0,0.8);
+}
+
+/* “invisible” link (secret) – revealed on hover */
+a.secret{
+  color: rgba(215,227,255,0.06);
+  text-decoration: none;
+}
+a.secret:hover{
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* footer */
+.footer{
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(255,255,255,0.03));
+  color: var(--muted);
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+}
+
+.counter{
+  font-family: "Courier New", monospace;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.10);
+  padding: 3px 6px;
+  letter-spacing: 1px;
+}
+
+/* little “glitch” accent */
+.glitch{
+  text-shadow: 1px 0 rgba(124,255,182,0.35), -1px 0 rgba(255,106,106,0.25);
+}
+
+/* lists */
+ul.tight{ margin: 6px 0 6px 16px; padding:0; }
+li{ margin: 3px 0; }
+
+/* table evidence list */
+.evt{
+  width:100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.evt th, .evt td{
+  border: 1px solid rgba(120,160,255,0.25);
+  padding: 6px 8px;
+}
+.evt th{
+  background: rgba(110,160,255,0.18);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.evt td{
+  background: rgba(0,0,0,0.20);
+}
+
+/* tiny “source bait” */
+.sourcehint{
+  font-size: 10px;
+  color: rgba(155,178,230,0.65);
+  margin-top: 10px;
+}
